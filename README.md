@@ -5,9 +5,9 @@
 <p align="center">
   <a href="https://github.com/halilozel1903/compose-pip/actions/workflows/ci.yml"><img src="https://github.com/halilozel1903/compose-pip/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://jitpack.io/#halilozel1903/compose-pip"><img src="https://jitpack.io/v/halilozel1903/compose-pip.svg" alt="JitPack"></a>
-  <img src="https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.4">
-  <img src="https://img.shields.io/badge/Jetpack%20Compose-BOM%202026.09-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose">
-  <img src="https://img.shields.io/badge/Media3-1.8-FF6F00" alt="Media3 1.8">
+  <img src="https://img.shields.io/badge/Kotlin-2.5-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.5">
+  <img src="https://img.shields.io/badge/Jetpack%20Compose-BOM%202026.12-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose">
+  <img src="https://img.shields.io/badge/Media3-1.11-FF6F00" alt="Media3 1.11">
   <img src="https://img.shields.io/badge/minSdk-26-3DDC84?logo=android&logoColor=white" alt="minSdk 26">
   <img src="https://img.shields.io/badge/platforms-phone%20%C2%B7%20tablet%20%C2%B7%20TV-3DDC84?logo=android&logoColor=white" alt="Phone, tablet and TV">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
@@ -77,10 +77,10 @@ Then the dependency:
 
 ```kotlin
 dependencies {
-    implementation("com.github.halilozel1903.compose-pip:pip:1.0.0")
+    implementation("com.github.halilozel1903.compose-pip:pip:1.1.0")
 
     // Optional: Media3 Player integration (aspect ratio, actions, auto-enter while playing, PipPlayerSurface).
-    implementation("com.github.halilozel1903.compose-pip:pip-media3:1.0.0")
+    implementation("com.github.halilozel1903.compose-pip:pip-media3:1.1.0")
 }
 ```
 
@@ -254,9 +254,20 @@ adb shell am start -n io.github.halilozel1903.pip.sample/.MainActivity --ez ente
 | `pip-media3` | Media3 `Player` integration: `rememberPlayerPipState`, `PipPlayerSurface`. Published as `pip-media3` |
 | `sample` | PiP Player for phone, tablet and TV, with screenshot scenes |
 
+## Requirements
+
+- Android with `minSdk` 26 or higher
+- `compileSdk` 37.1 or higher (Compose BOM 2026.12 asks for it)
+- For the pure Kotlin module: any JVM or Android project on Java 17
+- To build this repository: JDK 17 or newer and Android SDK 37.2; the Gradle wrapper downloads the rest
+
 ## Tech stack
 
-Kotlin 2.4 · AGP 9.4 with built-in Kotlin · Gradle 9.6 · Jetpack Compose (BOM 2026.09) · Material 3 (sample) · AndroidX Activity 1.13 · AndroidX Media3 1.8 (ExoPlayer in the sample) · GitHub Actions with phone, tablet and Android TV emulators
+Kotlin 2.5 · AGP 9.5 with built-in Kotlin · Gradle 9.9 · Jetpack Compose (BOM 2026.12) · Material 3 (sample) · AndroidX Activity 1.13 · AndroidX Media3 1.11 (ExoPlayer in the sample) · GitHub Actions with phone, tablet and Android TV emulators
+
+## Contributing
+
+Issues and pull requests are welcome. Please run `./gradlew test` before opening a PR.
 
 ## License
 
