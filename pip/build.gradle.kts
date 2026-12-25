@@ -6,7 +6,9 @@ plugins {
 
 android {
     namespace = "io.github.halilozel1903.pip"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
 
     defaultConfig {
         // PictureInPictureParams (aspect ratio, actions, source rect hint) start at Android 8.0.
